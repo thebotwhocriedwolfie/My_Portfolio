@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiirthanah Sarfoji Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d0000 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #dc2626;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        .section {
+            margin-bottom: 50px;
+        }
+
+        h2 {
+            color: #dc2626;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #dc2626;
+        }
+
+        .about-text {
+            line-height: 1.8;
+            color: #555;
+            font-size: 1.05em;
+        }
+
+        /* Project Cards */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            border: 2px solid #f0f0f0;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(220, 38, 38, 0.3);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #1a1a1a 0%, #450a0a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .project-content {
+            padding: 30px;
+        }
+
+        .project-name {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .project-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .project-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: #fee2e2;
+            color: #dc2626;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 500;
+        }
+
+        .status-badge {
+            background: #fff3cd;
+            color: #856404;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 500;
+            margin-top: 10px;
+            display: inline-block;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 3% auto;
+            padding: 40px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 900px;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close {
+            position: absolute;
+            right: 25px;
+            top: 25px;
+            font-size: 35px;
+            font-weight: bold;
+            color: #aaa;
+            cursor: pointer;
+            transition: color 0.3s;
+            z-index: 10;
+        }
+
+        .close:hover {
+            color: #000000;
+        }
+
+        /* Video Container */
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            margin-bottom: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Image Gallery */
+        .image-gallery {
+            margin-bottom: 20px;
+        }
+
+        .gallery-main {
+            width: 100%;
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gallery-main img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .gallery-thumbnails {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 10px 0;
+        }
+
+        .gallery-thumbnail {
+            min-width: 100px;
+            height: 80px;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .gallery-thumbnail:hover {
+            border-color: #dc2626;
+        }
+
+        .gallery-thumbnail.active {
+            border-color: #dc2626;
+        }
+
+        .gallery-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Code Display */
+        .code-preview {
+            background: #282c34;
+            color: #abb2bf;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.6;
+        }
+
+        .modal h3 {
+            color: #dc2626;
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+
+        .modal-description {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+
+        .modal-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #dc2626 0%, #450a0a 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(220, 38, 38, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #dc2626;
+            border: 2px solid #dc2626;
+        }
+
+        .btn-secondary:hover {
+            background: #dc2626;
+            color: white;
+        }
+
+        /* Skills Section */
+        button.collapsible {
+            background: linear-gradient(135deg, #dc2626 0%, #450a0a 100%);
+            color: white;
+            cursor: pointer;
+            padding: 15px;
+            width: 100%;
+            border: none;
+            text-align: left;
+            outline: none;
+            font-size: 16px;
+            border-radius: 10px;
+            margin-top: 10px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        button.collapsible:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(220, 38, 38, 0.3);
+        }
+
+        .content {
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background-color: #f8f9fa;
+            border-radius: 0 0 10px 10px;
+            margin-bottom: 15px;
+        }
+
+        .content.active {
+            max-height: 500px;
+            padding: 20px;
+        }
+
+        .content ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .content li {
+            padding: 10px;
+            margin: 5px 0;
+            background: white;
+            border-radius: 5px;
+            border-left: 4px solid #dc2626;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                padding: 20px;
+                margin: 10% auto;
+            }
+
+            .gallery-main {
+                height: 250px;
+            }
+        }
+        /* Certificate Display */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .cert-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid #f0f0f0;
+        }
+
+        .cert-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(220, 38, 38, 0.2);
+            border-color: #dc2626;
+        }
+
+        .cert-image {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+        }
+
+        .cert-info {
+            padding: 15px;
+        }
+
+        .cert-name {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .cert-issuer {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .cert-badge-container {
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                padding: 20px;
+                margin: 10% auto;
+            }
+
+            .gallery-main {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Kiirthanah Sarfoji</h1>
+        <p class="subtitle">Developer | AI Enthusiast | Cyber Security Explorer</p>
+        
+        <div class="section">
+            <h2>About Me</h2>
+            <p class="about-text">
+                Hi, I am Kiirthanah! My journey began in Common ICT in Temasek Polytechnic, driven by a curiosity to understand how the digital world works. 
+                I've spent my time at Polytechnic diving into AI, Software Development, and Game Design. While my expertise lies in building functional applications, my curiosity has recently led me into Cyber Security. 
+                I thrive on the achievement of creating tools that work. I'm a versatile developer who enjoys the challenge of bridging different technologies to build something cool and impactful.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>Projects</h2>
+            <div class="projects-grid" id="projectsGrid">
+                <!-- Projects display -->
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Skills & Certifications</h2>
+            
+            <button type="button" class="collapsible" onclick="toggleCollapsible(this)">Soft Skills</button>
+            <div class="content">
+                <ul>
+                    <li>Teamwork</li>
+                    <li>Communication</li>
+                    <li>Problem Solving</li>
+                </ul>
+            </div>
+            
+            <button type="button" class="collapsible" onclick="toggleCollapsible(this)">Technical Skills</button>
+            <div class="content">
+                <ul>
+                    <li>Programming Languages: Python, JavaScript</li>
+                    <li>Web Development: HTML, CSS, JavaScript</li>
+                    <li>Mobile Development: Flutter Dart</li>
+                    <li>Frameworks: React, Node.js</li>
+                </ul>
+            </div>
+            
+            <button type="button" class="collapsible" onclick="toggleCollapsible(this)">Certifications</button>
+            <div class="content">
+                <div class="cert-grid" id="certGrid">
+                    <!-- Certificates will be inserted here -->
+                </div>
+                <div class="cert-badge-container">
+                    <div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="f5dfc8ad-9e92-409a-8866-8f18bf1eccb5" data-share-badge-host="https://www.credly.com"></div>
+                    <script type="text/javascript" async src="//cdn.credly.com/assets/utilities/embed.js"></script>
+                    <iframe src="https://tryhackme.com/api/v2/badges/public-profile?userPublicId=6824260" style='border:none;'></iframe>
+                    <image src="images/certs/ai-ethics.png" width="180" height="160"></image>
+                </div>
+            </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="projectModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+    <script>
+        // Certifications data
+        const certifications = [
+            {
+                name: "Windows 11 Security",
+                issuer: "Linkedin Learning",
+                image: "images/certs/winsec.png",
+                link: "#",
+                videoDemo: "null"
+            },
+            {
+                name: "Cybersecurity Foundations",
+                issuer: "Linkedin Learning, Project Management Institute, Inc., NASBA",
+                image: "images/certs/cyfoundations.png",
+                link: "#",
+                videoDemo: null
+            },
+            {
+                name: "Github Copilot AI Pair Programming",
+                issuer: "Linkedin Learning",
+                image: "images/certs/GithubAIpairprg.png",
+                link: "#",
+                videoDemo: null
+            },
+            {
+                name: "Performing A Technical Audit And Assesment",
+                issuer: "Linkedin Learning",
+                image: "images/certs/technical-AnA.png",
+                link: "#",
+                videoDemo: "nmap-demo.mp4"
+            }
+        ];
+
+        // Generate certificate cards
+        function generateCertCards() {
+            const grid = document.getElementById('certGrid');
+            if (grid) {
+                grid.innerHTML = certifications.map((cert, idx) => `
+                    <div class="cert-card" onclick="openCertModal(${idx})">
+                        <div class="cert-image">
+                            <img src="${cert.image}" alt="${cert.name}" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <div class="cert-info">
+                            <div class="cert-name">${cert.name}</div>
+                            <div class="cert-issuer">${cert.issuer}</div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function openCertModal(certIdx) {
+            const cert = certifications[certIdx];
+            let content = `
+                <h3>${cert.name}</h3>
+                <p style="color: #666; margin-bottom: 20px;">${cert.issuer}</p>
+                <div class="gallery-main" style="margin-bottom: 20px;">
+                    <img src="${cert.image}" alt="${cert.name}" style="width: 100%; height: auto;">
+                </div>
+            `;
+            
+            if (cert.videoDemo) {
+                content += `
+                    <h4 style="color: #dc2626; margin: 20px 0 10px 0;">Course Work Demo</h4>
+                    <div class="video-container">
+                        <video controls style="width: 100%; border-radius: 10px;">
+                            <source src="${cert.videoDemo}" type="video/mp4">
+                        </video>
+                    </div>
+                `;
+            }
+            
+            content += `
+                <div class="modal-links">
+                    <a href="${cert.link}" class="btn btn-primary" target="_blank">View Certificate</a>
+                </div>
+            `;
+            
+            
+            document.getElementById('modalBody').innerHTML = content;
+            modal.style.display = 'block';
+        }
+
+    
+        // Project data with different display types
+        const projects = [
+            {
+                id: 1,
+                name: "PLAYtypus",
+                shortDescription: "A Sustainable E-commerce App",
+                fullDescription: "PLAYtypus is a sustainable e-commerce platform that allows users to buy, sell, and rent video games. Built with a focus on environmental sustainability and gaming accessibility, this app promotes the circular economy in the gaming industry.",
+                cardImage: "images/playtypusMain.png",
+                displayType: "gallery", // gallery, video, code, or simple
+                gallery: [
+                    "images/playtypusMain.png",
+                    "images/playtypus2.png",
+                    "images/playtypus3.png"
+                ],
+                tags: ["E-commerce", "Sustainability", "Mobile App", "Flutter"],
+                links: {
+                    github: "#",
+                    demo: "#"
+                }
+            },
+            {
+                id: 7,
+                name: "Web Vulnerability Scanner",
+                shortDescription: "Developed a website vulnerability scanner, that detects sql injection...",
+                fullDescription: "Keylogging Create a keylogger application to track keyboard strokes using Python’s pynput library. This project helps beginners understand input monitoring and logging techniques.Lost Data RetrievalDevelop a procedure to recover data after a ransomware attack or data corruption event. Practice using backup systems and data recovery tools.",
+                cardImage: "images/playtypusMain.png",
+                displayType: "gallery", // gallery, video, code, or simple
+                gallery: [
+                    "images/playtypusMain.png",
+                    "images/playtypus2.png",
+                    "images/playtypus3.png"
+                ],
+                tags: ["Cyber", "Python", "Web Application security"],
+                links: {
+                    github: "#",
+                    demo: "#"
+                }
+            },
+
+            {
+                id: 2,
+                name: "Bumper Cars Royale",
+                shortDescription: "Interactive multiplayer game experience",
+                fullDescription: "A Roblox game featuring unique gameplay mechanics and interactive environments. Built using Lua scripting and Roblox Studio.",
+                cardImage: "images/roblox.png",
+                displayType: "video",
+                videoUrl: "videos/Bumper Cars Royale - Roblox Studio 2025-09-09 17-54-49.mp4",
+                tags: ["Game Development", "Lua", "Roblox"],
+                status: "In Development",
+                links: {
+                    youtube: "videos/Bumper Cars Royale - Roblox Studio 2025-09-09 17-54-49.mp4",
+                }
+            },
+            {
+                id: 3,
+                name: "Car Prices Predictor",
+                shortDescription: "Classification Model to predict car prices",
+                fullDescription: "A machine learning model that predicts car prices based on various features using supervised learning techniques. Implemented data preprocessing, feature engineering, and model evaluation.",
+                cardImage: "images/carprices.png",
+                displayType: "code",
+                tags: ["Machine Learning", "Python", "Supervised Learning"],
+                links: {
+                    jupyter: "#",
+                    github: "#"
+                }
+            },
+            {
+                id: 4,
+                name: "Taekwondo CCA Website",
+                shortDescription: "School CCA Website Using React.js",
+                fullDescription: "A  website for my  CCA featuring event schedules, member profiles, notifications and registration systems.",
+                cardImage: "images/ccawebapp/cca2.png",
+                displayType: "gallery",
+                gallery: [
+                    "images/ccawebapp/cca1.png",
+                    "images/ccawebapp/cca2.png",
+                    "images/ccawebapp/cca3.png",
+                    "images/ccawebapp/cca4.png"
+                ],
+                tags: ["Web Development", "React", "HTML", "CSS", "JavaScript"],
+                links: {
+                    demo: "videos/Vite + React - Google Chrome 2026-02-11 19-27-38.mp4"
+                }
+            },
+            {
+                id: 5,
+                name: "Solidity Smart Contracts",
+                shortDescription: "Blockchain smart contract development for a carnival",
+                fullDescription: "This contract, register store, allows admins to create stores. Stall owners manage these stores by adding products and issuing refunds. Customers can pay for products using eth or tokens.",
+                cardImage: "images/solidity.png",
+                displayType: "code",
+                tags: ["Blockchain", "Solidity", "Web3"],
+                links: {
+                    github: "https://github.com/thebotwhocriedwolfie/Carnival-Token-Shop"
+                }
+            },
+            {
+                id: 6,
+                name: "Role-Based Secure Authentication & API Protection System",
+                shortDescription: "Developed a secure role-based authentication Site using Node.js, Express, MongoDB, and JWT.",
+                fullDescription: `Developed a secure role-based authentication API using Node.js, Express, MongoDB, and JWT. Implemented password hashing, login lockout protection, and protected endpoints to mitigate unauthorized access and brute-force attacks
+                Security Features Implemented
+                 • Password hashing using bcrypt
+                 • JWT-based authentication with expiration handling
+                 • Role-based access control (RBAC)
+                 • Account lockout after repeated failed login attempts
+                 • Protected API endpoints
+                 • Input validation and sanitization
+                 • Token verification middleware
+                 • Secure authentication flow design`
+                ,
+                cardImage: "images/appsec/appsec1.png",
+                displayType: "video",
+                videoUrl: "videos/PowerPoint Slide Show  -  OWASP Slides Kiirthanah Sarfoji  -  Read-Only 2026-02-15 18-40-32.mp4",
+                tags: ["Js", "OWASP Top 10", "HTML", "CSS"],
+                links: {
+                    live: "#",
+                    demo: "videos/Register Screen - Google Chrome 2024-08-04 23-43-22.mp4"
+                }
+            }
+        ];
+
+        // Generate project cards
+        function generateProjectCards() {
+            const grid = document.getElementById('projectsGrid');
+            grid.innerHTML = projects.map(project => `
+                <div class="project-card" onclick="openModal(${project.id})">
+                    <div class="project-image">
+                        <img src="${project.cardImage}" alt="${project.name}">
+                    </div>
+                    <div class="project-content">
+                        <div class="project-name">${project.name}</div>
+                        <div class="project-description">${project.shortDescription}</div>
+                        <div class="project-tags">
+                            ${project.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                        </div>
+                        ${project.status ? `<span class="status-badge">${project.status}</span>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Generate modal content based on display type
+        function generateModalContent(project) {
+            let mediaContent = '';
+            
+            switch(project.displayType) {
+                case 'video':
+                    mediaContent = `
+                        <div class="video-container">
+                            <iframe src="${project.videoUrl}" 
+                                    allowfullscreen
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+                            </iframe>
+                        </div>
+                    `;
+                    break;
+                
+                case 'gallery':
+                    mediaContent = `
+                        <div class="image-gallery">
+                            <div class="gallery-main" id="galleryMain">
+                                <img src="${project.gallery[0]}" alt="${project.name}">
+                            </div>
+                            <div class="gallery-thumbnails">
+                                ${project.gallery.map((img, idx) => `
+                                    <div class="gallery-thumbnail ${idx === 0 ? 'active' : ''}" 
+                                         onclick="changeGalleryImage('${img}', ${idx})">
+                                        <img src="${img}" alt="Thumbnail ${idx + 1}">
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                    break;
+                
+                case 'code':
+                    mediaContent = `
+                        <div class="code-preview">
+                            <p>📁 View the complete code in the repository</p>
+                            <p style="color: #61afef;">// Project showcases:</p>
+                            <p style="color: #98c379;">• </p>
+                            <p style="color: #98c379;">• </p>
+                            <p style="color: #98c379;">• Error handling</p>
+                        </div>
+                    `;
+                    break;
+                
+                default:
+                    mediaContent = `
+                        <div class="gallery-main">
+                            <img src="${project.cardImage}" alt="${project.name}">
+                        </div>
+                    `;
+            }
+            
+            // Generate links
+            let linkButtons = '';
+            if (project.links) {
+                if (project.links.github) linkButtons += `<a href="${project.links.github}" class="btn btn-primary" target="_blank">GitHub</a>`;
+                if (project.links.live) linkButtons += `<a href="${project.links.live}" class="btn btn-secondary" target="_blank">Live Site</a>`;
+                if (project.links.demo) linkButtons += `<a href="${project.links.demo}" class="btn btn-secondary" target="_blank">Demo</a>`;
+                if (project.links.youtube) linkButtons += `<a href="${project.links.youtube}" class="btn btn-secondary" target="_blank">YouTube</a>`;
+                if (project.links.jupyter) linkButtons += `<a href="${project.links.jupyter}" class="btn btn-secondary" target="_blank">Jupyter Notebook</a>`;
+                if (project.links.roblox) linkButtons += `<a href="${project.links.roblox}" class="btn btn-secondary" target="_blank">Play Game</a>`;
+                if (project.links.doc) linkButtons += `<a href="${project.links.doc}" class="btn btn-secondary" target="_blank">View Report</a>`;
+            }
+            
+            return `
+                ${mediaContent}
+                <h3>${project.name}</h3>
+                ${project.status ? `<span class="status-badge">${project.status}</span>` : ''}
+                <div class="project-tags" style="margin-top: 10px;">
+                    ${project.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                </div>
+                <p class="modal-description">${project.fullDescription}</p>
+                <div class="modal-links">
+                    ${linkButtons}
+                </div>
+            `;
+        }
+
+        // Modal functionality
+        const modal = document.getElementById('projectModal');
+        const span = document.getElementsByClassName('close')[0];
+
+        function openModal(projectId) {
+            const project = projects.find(p => p.id === projectId);
+            document.getElementById('modalBody').innerHTML = generateModalContent(project);
+            modal.style.display = 'block';
+        }
+
+        function changeGalleryImage(imgSrc, index) {
+            document.querySelector('#galleryMain img').src = imgSrc;
+            document.querySelectorAll('.gallery-thumbnail').forEach((thumb, idx) => {
+                thumb.classList.toggle('active', idx === index);
+            });
+        }
+
+        span.onclick = function() {
+            modal.style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Collapsible functionality
+        function toggleCollapsible(element) {
+            const content = element.nextElementSibling;
+            content.classList.toggle('active');
+        }
+
+        // Initialize
+        generateCertCards();
+        generateProjectCards();
+    </script>
+</body>
+</html>
